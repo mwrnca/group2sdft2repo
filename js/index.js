@@ -18,6 +18,8 @@ frm.addEventListener("submit", function(event){
         qty: event.target.qty.value
     }
 
+    const rowTotal = formData.price * formData.qty
+
     // products.push(formData)
 
         rows.innerHTML += `
@@ -32,10 +34,15 @@ frm.addEventListener("submit", function(event){
                    ${formData.qty}
                 </td>
                 <td>
+                     ${rowTotal}
+                </td>
+                <td>
                     <button  class="btn-remove btn btn-sm btn-danger">X</button>
                 </td>
+                
             </tr>
         `
+
 
     rows.addEventListener("click", function(event){
         if(event.target.classList.contains("btn-remove")){
